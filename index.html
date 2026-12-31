@@ -1,29 +1,32 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 <title>Zavskyy Intelegens</title>
-<header><img src="logo.jpg" alt="Zavskyy Intelegens"><button onclick="cart()">Keranjang <b id="n">&nbsp;0</b></button></header>
+<header><img src="logo.jpg" alt="Zavskyy Intelegens"><details id="menu"><summary class="btn">Menu</summary><div id="links"></div></details><button onclick="cart()">Keranjang <b id="n">&nbsp;0</b></button></header>
 <div class="mq"><span id="promo"></span></div>
 <main><h1 id="title"></h1><p id="sub"></p>
-<h2 id="katalog">Layanan</h2><input id="q" type="search" placeholder="Cari layanan" aria-label="Cari layanan"><div class="tabs" id="tabs"></div>
-<div class="grid" id="grid"><div class="sk"></div><div class="sk"></div></div>
+<h2 id="katalog">Price list</h2><input id="q" type="search" placeholder="Cari nominal atau layanan" aria-label="Cari"><div class="grid" id="tiles"><div class="sk"></div><div class="sk"></div></div><h2 id="lain">Layanan lainnya</h2><div class="grid" id="grid"></div>
 <h2 id="tentang">Tentang kami</h2><p id="about"></p><p class="row"><a class="btn pri" id="wa">WhatsApp CS</a><a class="btn" id="tt">TikTok</a></p></main>
-<nav><button onclick="go('title')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Beranda</span></button><button onclick="go('katalog')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Katalog</span></button><button onclick="cart()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h3l2 11h10l3-8H7M9 20h1M17 20h1"/></svg><span>Keranjang</span></button><button onclick="go('tentang')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg><span>Kontak</span></button></nav>
+<nav><button onclick="go('title')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Beranda</span></button><button onclick="go('katalog')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Price List</span></button><button onclick="cart()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h3l2 11h10l3-8H7M9 20h1M17 20h1"/></svg><span>Keranjang</span></button><button onclick="go('tentang')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg><span>Kontak</span></button></nav>
 <dialog id="sh"><div class="grab"></div><div id="body"></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={game:'M6 8h12l3 10h-4l-2-3H9l-2 3H3zM8 10v3M6.5 11.5h3',topup:'M6 3h12l4 6-10 12L2 9zM2 9h20',web:'M3 4h18v16H3zM3 9h18'};
-let D,cat='Semua',C={};try{C=JSON.parse(localStorage.cart||'{}')}catch{}
+let D,msg,C={};try{C=JSON.parse(localStorage.cart||'{}')}catch{}
 const rp=v=>v?'Rp'+v.toLocaleString('id-ID'):'Tanya harga';
 const pic=p=>p.img?`<img class="pic" src="${e(p.img)}" alt="${e(p.name)}">`:`<div class="pic"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" aria-hidden="true"><path d="${IC[p.icon]||IC.game}"/></svg></div>`;
 const find=i=>D.products.find(p=>p.id===i);
 const wa=t=>`https://wa.me/${D.settings.wa}?text=${encodeURIComponent(t)}`;
 if(window.Lenis){const l=new Lenis();requestAnimationFrame(function f(t){l.raf(t);requestAnimationFrame(f)})}
 const go=i=>$(i).scrollIntoView({behavior:'smooth',block:'center'});
-function render(){const q=$('q').value.toLowerCase();
-$('tabs').innerHTML=['Semua',...new Set(D.products.map(p=>p.cat))].map(c=>`<button class="${c===cat?'pri':''}" data-c="${e(c)}">${e(c)}</button>`).join('');
-$('grid').innerHTML=D.products.filter(p=>(cat==='Semua'||p.cat===cat)&&p.name.toLowerCase().includes(q)).sort((a,b)=>b.featured-a.featured).map(p=>`<div class="card" data-id="${e(p.id)}">${pic(p)}<b>${e(p.name)}</b><span>${rp(p.price)}</span><button>Lihat</button></div>`).join('')||'<p>Layanan tidak ditemukan.</p>';
+function render(){const q=$('q').value.toLowerCase(),has=c=>D.posters.some(x=>x.cat===c);
+$('tiles').innerHTML=D.posters.map((x,i)=>`<button class="card tile" onclick="list(${i})"><img loading="lazy" src="${e(x.img)}" alt=""><b>${e(x.title)}</b></button>`).join('');
+$('links').innerHTML=D.posters.map((x,i)=>`<button onclick="$('menu').open=false;list(${i})">${e(x.title)}</button>`).join('');
+$('lain').textContent=q?'Hasil pencarian':'Layanan lainnya';
+$('grid').innerHTML=D.products.filter(p=>q?p.name.toLowerCase().includes(q):!has(p.cat)).map(p=>`<div class="card" data-id="${e(p.id)}">${pic(p)}<b>${e(p.name)}</b><span>${rp(p.price)}</span><button>Lihat</button></div>`).join('')||'<p>Layanan tidak ditemukan.</p>';
 $('n').textContent=' '+Object.entries(C).reduce((a,[i,n])=>a+(find(i)?n:0),0)}
+function list(i){const x=D.posters[i];open_(`<h2>${e(x.title)}</h2><a href="${e(x.img)}" target="_blank"><img src="${e(x.img)}" alt="Price list ${e(x.title)}"></a><p>Pilih untuk menambah ke keranjang:</p><div class="grid">${D.products.filter(p=>p.cat===x.cat).map(p=>`<button class="pick" onclick="pick(this,'${e(p.id)}')">${e(p.name)}<br>${rp(p.price)}</button>`).join('')}</div><button class="pri stick" onclick="cart()">Lihat keranjang</button>`);$('sh').scrollTop=0}
+function pick(b,i){C[i]=(C[i]||0)+1;save();b.classList.add('pri');$('n').animate([{scale:3},{scale:1}],500)}
 function save(){try{localStorage.cart=JSON.stringify(C)}catch{}render()}
 function open_(h){$('body').innerHTML=h;$('sh').style.translate='';if(!$('sh').open)$('sh').showModal()}
 function view(i){const p=find(i);open_(`${pic(p)}<h2>${e(p.name)}</h2><p>${e(p.desc)}</p><p><b>${rp(p.price)}</b></p><p><a class="btn" href="${e(wa('Halo, saya mau pesan '+p.name))}">Pesan via WhatsApp</a></p><button class="pri stick" onclick="add('${e(i)}')">Tambah ke keranjang</button>`)}
@@ -32,16 +35,15 @@ function qty(i,d){C[i]+=d;if(C[i]<1)delete C[i];save();cart()}
 function cart(){const L=Object.keys(C).filter(find);let sum=0,ask=0;
 const rows=L.map(i=>{const p=find(i);sum+=p.price*C[i];ask||=!p.price;return`<div class="row"><span>${e(p.name)} × ${C[i]}</span><span><button onclick="qty('${e(i)}',-1)" aria-label="Kurangi">−</button> <button onclick="qty('${e(i)}',1)" aria-label="Tambah">+</button></span></div>`}).join('');
 const text='Halo, saya mau pesan:\n'+L.map(i=>`- ${find(i).name} x${C[i]}`).join('\n');
-open_('<h2>Keranjang</h2>'+(L.length?rows+`<p>Total: <b>${rp(sum)}</b>${ask&&sum?' (belum termasuk yang perlu ditanyakan)':''}</p><a class="btn pri stick" href="${e(wa(text))}">Pesan via WhatsApp</a>`:'<p>Keranjang kosong. Pilih layanan di katalog.</p>'))}
+msg=text;open_('<h2>Keranjang</h2>'+(L.length?rows+`<input id="uid" placeholder="ID akun atau username (jangan kirim kata sandi)" aria-label="ID akun"><p>Total: <b>${rp(sum)}</b>${ask&&sum?' (belum termasuk yang perlu ditanyakan)':''}</p><a class="btn pri stick" href="${e(wa(text))}" onclick="this.href=wa(msg+'\nID: '+$('uid').value)">Pesan via WhatsApp</a>`:'<p>Keranjang kosong. Pilih layanan di katalog.</p>'))}
 $('grid').onclick=ev=>{const c=ev.target.closest('[data-id]');if(c)view(c.dataset.id)};
-$('tabs').onclick=ev=>{if(ev.target.dataset.c){cat=ev.target.dataset.c;render()}};
 $('q').oninput=render;
 let y0=null;const g=document.querySelector('.grab'),sh=$('sh');
 g.onpointerdown=ev=>{y0=ev.clientY;g.setPointerCapture(ev.pointerId)};
 g.onpointermove=ev=>{if(y0!==null)sh.style.translate=`0 ${Math.max(0,ev.clientY-y0)}px`};
 g.onpointerup=ev=>{if(ev.clientY-y0>100)sh.close();sh.style.translate='';y0=null};
 sh.onclick=ev=>{if(ev.target===sh)sh.close()};
-fetch('/api/data').then(r=>r.json()).then(d=>{D=d;const s=d.settings;document.title=s.name;
+fetch('/api/data').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('data.json').then(r=>r.json())).then(d=>{D=d;const s=d.settings;document.title=s.name;
 for(const k of['promo','sub','about'])$(k).textContent=s[k];
 $('title').innerHTML=s.title.split(' ').map(w=>`<span>${e(w)}</span>`).join(' ');
 $('wa').href=wa('Halo '+s.name);$('tt').href='https://tiktok.com/@'+s.tiktok;render();
