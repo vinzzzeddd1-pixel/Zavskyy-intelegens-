@@ -20,3 +20,8 @@ fieldset{background:#fff;border:0;border-radius:16px;padding:12px;margin:12px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #menu{position:relative}#links{position:absolute;right:0;top:48px;display:grid;width:240px;background:#fff;box-shadow:0 8px 24px #0003;border-radius:12px;padding:8px}
 summary{min-height:44px;cursor:pointer;align-content:center}.tile{padding:8px}.tile img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px}.pick{flex-direction:column;font-size:14px}dialog{max-height:92dvh}dialog .grid{margin-bottom:12px}
+html{scroll-behavior:smooth}h1 span{animation:w .5s both}@keyframes w{from{opacity:0;translate:0 16px}}
+.soc{background:#000;color:#fff;border-color:#000;gap:8px}
+.slide{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0;scrollbar-width:none}
+.slide .tile{flex:0 0 min(70%,260px);scroll-snap-align:start;justify-content:flex-start}.slide .sk{flex:0 0 70%;height:340px}
+.tile img{object-fit:contain;height:auto}
