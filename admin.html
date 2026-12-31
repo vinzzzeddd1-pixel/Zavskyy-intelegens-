@@ -1,0 +1,19 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<title>Admin Zavskyy</title><meta name="robots" content="noindex">
+<main><h1>Dashboard admin</h1>
+<form id="login"><label>Kata sandi<input id="pw" type="password" required></label><p><button class="pri">Masuk</button></p></form>
+<form id="ed" hidden><div id="set"></div><h2>Produk</h2><div id="list"></div><p><button type="button" id="add">Tambah produk</button></p><button class="pri stick">Simpan perubahan</button></form><p id="msg" role="status"></p></main>
+<script>
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let D,T;
+const L={name:'Nama bisnis',title:'Judul beranda',sub:'Subjudul',promo:'Teks promo',wa:'Nomor WA (62...)',tiktok:'Username TikTok',about:'Profil bisnis',cat:'Kategori',icon:'Ikon',desc:'Deskripsi',price:'Harga (0 = tanya harga)'};
+const f=(o,k,a)=>k==='icon'?`<label>Ikon<select data-p="${a[1]}" data-k="icon">${['game','topup','web'].map(x=>`<option ${o.icon===x?'selected':''}>${x}</option>`).join('')}</select></label>`:`<label>${k==='name'&&a[0]!=='s'?'Nama produk':L[k]}<input data-${a[0]}="${a[1]}" data-k="${k}" value="${e(o[k])}" ${k==='price'?'type="number" min="0"':''} ${k==='name'||k==='wa'?'required':''}></label>`;
+function draw(){$('set').innerHTML='<fieldset>'+Object.keys(D.settings).map(k=>f(D.settings,k,['s',''])).join('')+'</fieldset>';
+$('list').innerHTML=D.products.map((p,i)=>`<fieldset>${['name','cat','icon','desc','price'].map(k=>f(p,k,['p',i])).join('')}${p.img?`<img src="${e(p.img)}" width="80" alt="">`:''}<label>Gambar<input type="file" accept="image/*" data-img="${i}"></label><label><input type="checkbox" style="width:auto" data-p="${i}" data-k="featured" ${p.featured?'checked':''}> Produk unggulan</label><button type="button" data-del="${i}">Hapus produk</button></fieldset>`).join('')}
+async function api(u,m,b){const r=await fetch(u,{method:m,headers:{authorization:T||''},body:JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error);return d}
+$('login').onsubmit=async v=>{v.preventDefault();try{T=(await api('/api/login','POST',{password:$('pw').value})).token;D=await(await fetch('/api/data')).json();draw();$('login').hidden=true;$('ed').hidden=false;$('msg').textContent=''}catch(x){$('msg').textContent=x.message}};
+$('ed').oninput=v=>{const t=v.target,k=t.dataset.k;if(!k)return;const o='s'in t.dataset?D.settings:D.products[t.dataset.p];o[k]=k==='price'?Math.floor(+t.value):k==='featured'?t.checked:t.value};
+$('ed').onchange=async v=>{const t=v.target;if(!t.dataset.img||!t.files[0])return;const b=await createImageBitmap(t.files[0]),s=Math.min(1,480/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);D.products[t.dataset.img].img=c.toDataURL('image/jpeg',.8);draw()};
+$('ed').onclick=v=>{const i=v.target.dataset.del;if(i&&v.target.dataset.ok){D.products.splice(i,1);draw()}else if(i){v.target.dataset.ok=1;v.target.textContent='Ketuk lagi untuk menghapus'}};
+$('add').onclick=()=>{D.products.push({id:crypto.randomUUID(),name:'',cat:'Joki',icon:'game',desc:'',price:0,img:'',featured:false});draw()};
+$('ed').onsubmit=async v=>{v.preventDefault();try{await api('/api/data','PUT',D);$('msg').textContent='Tersimpan.'}catch(x){$('msg').textContent=x.message}};
+</script>
