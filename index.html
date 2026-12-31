@@ -1,11 +1,13 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#2563EB"><title>Zavskyy Intelegens</title>
-<header><img src="logo.webp" alt="Zavskyy Intelegens"><details id="menu"><summary class="btn">Menu</summary><div id="links"></div></details><button onclick="cart()">Keranjang <b id="n">&nbsp;0</b></button></header>
 <div class="mq"><span id="promo"></span></div>
+<header><img src="logo.webp" alt="Zavskyy Intelegens"><details id="menu"><summary class="btn">Menu</summary><div id="links"></div></details><button id="bag" onclick="cart()">Keranjang <b id="n">&nbsp;0</b></button></header>
+
 <main><h1 id="title"></h1><p id="sub"></p>
-<h2 id="katalog">Price list</h2><input id="q" type="search" placeholder="Cari nominal atau layanan" aria-label="Cari"><div class="slide" id="tiles"><div class="sk"></div><div class="sk"></div></div><h2 id="lain">Layanan lainnya</h2><div class="grid" id="grid"></div>
+<h2 id="katalog">Price list</h2><input id="q" type="search" placeholder="Cari nominal atau layanan" aria-label="Cari"><div class="slide" id="tiles"><div class="sk"></div><div class="sk"></div></div><div class="grid" id="cats"></div><h2 id="lain">Layanan lainnya</h2><div class="grid" id="grid"></div>
 <h2 id="tentang">Tentang kami</h2><p id="about"></p><p class="row"><a class="btn soc" id="wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a><a class="btn soc" id="tt"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></p></main><footer aria-hidden="true"></footer>
 <nav><button onclick="go('title')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Beranda</span></button><button onclick="go('katalog')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Price List</span></button><button onclick="cart()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h3l2 11h10l3-8H7M9 20h1M17 20h1"/></svg><span>Keranjang</span></button><button onclick="go('tentang')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg><span>Kontak</span></button></nav>
+<button id="up" aria-label="Kembali ke atas" onclick="scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
 <dialog id="sh"><div class="grab"></div><div id="body"></div></dialog>
 <script>
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -18,22 +20,24 @@ const find=i=>D.products.find(p=>p.id===i);
 const wa=t=>`https://wa.me/${D.settings.wa}?text=${encodeURIComponent(t)}`;
 const go=i=>$(i).scrollIntoView({behavior:'smooth',block:'center'});
 function render(){const q=$('q').value.toLowerCase(),has=c=>D.posters.some(x=>x.cat===c);
-$('tiles').innerHTML=D.posters.map((x,i)=>`<button class="card tile" onclick="list(${i})"><img loading="lazy" src="${e(x.img)}" alt=""><b>${e(x.title)}</b></button>`).join('');
+const P=D.posters.map(x=>`<div class="tile"><img src="${e(x.img)}" alt="${e(x.title)}" draggable="false"></div>`).join('');
+$('tiles').innerHTML=`<div class="track">${P}${P}</div>`;
+$('cats').innerHTML=D.posters.map((x,i)=>{const h=D.products.filter(p=>p.cat===x.cat&&p.price).map(p=>p.price);return`<button class="card prod" onclick="list(${i})"><img src="${e(x.img)}" alt=""><span class="glass"><b>${e(x.title)}</b><span>${h.length?'Mulai '+rp(Math.min(...h)):'Tanya harga'}</span></span></button>`}).join('');
 $('links').innerHTML=D.posters.map((x,i)=>`<button onclick="$('menu').open=false;list(${i})">${e(x.title)}</button>`).join('');
 $('lain').textContent=q?'Hasil pencarian':'Layanan lainnya';
-$('grid').innerHTML=D.products.filter(p=>q?p.name.toLowerCase().includes(q):!has(p.cat)).map(p=>`<div class="card" data-id="${e(p.id)}">${pic(p)}<b>${e(p.name)}</b><span>${rp(p.price)}</span><button>Lihat</button></div>`).join('')||'<p>Layanan tidak ditemukan.</p>';
-$('n').textContent=' '+Object.entries(C).reduce((a,[i,n])=>a+(find(i)?n:0),0)}
-function list(i){const x=D.posters[i];open_(`<h2>${e(x.title)}</h2><a href="${e(x.img)}" target="_blank"><img src="${e(x.img)}" alt="Price list ${e(x.title)}"></a><p>Pilih untuk menambah ke keranjang:</p><div class="grid">${D.products.filter(p=>p.cat===x.cat).map(p=>`<button class="pick" onclick="pick(this,'${e(p.id)}')">${e(p.name)}<br>${rp(p.price)}</button>`).join('')}</div><button class="pri stick" onclick="cart()">Lihat keranjang</button>`);$('sh').scrollTop=0}
-function pick(b,i){C[i]=(C[i]||0)+1;save();b.classList.add('pri');$('n').animate([{scale:3},{scale:1}],500)}
+$('grid').innerHTML=D.products.filter(p=>q?p.name.toLowerCase().includes(q):!has(p.cat)).map(p=>`<button class="card prod" data-id="${e(p.id)}">${pic(p)}<span class="glass"><b>${e(p.name)}</b><span>${rp(p.price)}</span></span></button>`).join('')||'<p>Layanan tidak ditemukan.</p>';
+reveal();$('n').textContent=' '+Object.entries(C).reduce((a,[i,n])=>a+(find(i)?n:0),0)}
+function list(i){const x=D.posters[i];open_(`<h2>${e(x.title)}</h2><img src="${e(x.img)}" alt="Price list ${e(x.title)}"><p>Pilih untuk menambah ke keranjang:</p><div class="grid">${D.products.filter(p=>p.cat===x.cat).map(p=>`<button class="pick buy" onclick="pick(this,'${e(p.id)}')">${e(p.name)}<br>${rp(p.price)}</button>`).join('')}</div><button class="pri stick buy" onclick="cart()">Lihat keranjang</button>`);$('sh').scrollTop=0}
+function pick(b,i){C[i]=(C[i]||0)+1;save();b.classList.add('pri');fly(b.getBoundingClientRect())}
 function save(){try{localStorage.cart=JSON.stringify(C)}catch{}render()}
 function open_(h){$('body').innerHTML=h;$('sh').style.translate='';if(!$('sh').open)$('sh').showModal()}
-function view(i){const p=find(i);open_(`${pic(p)}<h2>${e(p.name)}</h2><p>${e(p.desc)}</p><p><b>${rp(p.price)}</b></p><p><a class="btn soc" href="${e(wa('Halo, saya mau pesan '+p.name))}">${WA}Pesan via WhatsApp</a></p><button class="pri stick" onclick="add('${e(i)}')">Tambah ke keranjang</button>`)}
-function add(i){C[i]=(C[i]||0)+1;save();$('sh').close();$('n').animate([{scale:3},{scale:1}],500)}
+function view(i){const p=find(i);open_(`${pic(p)}<h2>${e(p.name)}</h2><p>${e(p.desc)}</p><p class="glass"><b>${rp(p.price)}</b></p><p><a class="btn soc buy" href="${e(wa('Halo, saya mau pesan '+p.name))}">${WA}Pesan via WhatsApp</a></p><button class="pri stick buy" onclick="add('${e(i)}',this)">Tambah ke keranjang</button>`)}
+function add(i,b){const r=b.getBoundingClientRect();C[i]=(C[i]||0)+1;save();$('sh').close();fly(r)}
 function qty(i,d){C[i]+=d;if(C[i]<1)delete C[i];save();cart()}
 function cart(){const L=Object.keys(C).filter(find);let sum=0,ask=0;
 const rows=L.map(i=>{const p=find(i);sum+=p.price*C[i];ask||=!p.price;return`<div class="row"><span>${e(p.name)} × ${C[i]}</span><span><button onclick="qty('${e(i)}',-1)" aria-label="Kurangi">−</button> <button onclick="qty('${e(i)}',1)" aria-label="Tambah">+</button></span></div>`}).join('');
 const text='Halo, saya mau pesan:\n'+L.map(i=>`- ${find(i).name} x${C[i]}`).join('\n');
-msg=text;open_('<h2>Keranjang</h2>'+(L.length?rows+`<input id="uid" placeholder="ID akun atau username (jangan kirim kata sandi)" aria-label="ID akun"><p>Total: <b>${rp(sum)}</b>${ask&&sum?' (belum termasuk yang perlu ditanyakan)':''}</p><a class="btn soc stick" href="${e(wa(text))}" onclick="this.href=wa(msg+'\nID: '+$('uid').value)">${WA}Pesan via WhatsApp</a>`:'<p>Keranjang kosong. Pilih layanan di katalog.</p>'))}
+msg=text;open_('<h2>Keranjang</h2>'+(L.length?rows+`<input id="uid" placeholder="ID akun atau username (jangan kirim kata sandi)" aria-label="ID akun"><p>Total: <b>${rp(sum)}</b>${ask&&sum?' (belum termasuk yang perlu ditanyakan)':''}</p><a class="btn soc stick buy" href="${e(wa(text))}" onclick="this.href=wa(msg+'\nID: '+$('uid').value)">${WA}Pesan via WhatsApp</a>`:'<p>Keranjang kosong. Pilih layanan di katalog.</p>'))}
 $('grid').onclick=ev=>{const c=ev.target.closest('[data-id]');if(c)view(c.dataset.id)};
 $('q').oninput=render;
 let y0=null;const g=document.querySelector('.grab'),sh=$('sh');
@@ -50,7 +54,17 @@ let live=false;
 try{const c=JSON.parse(localStorage.data);if(c)apply(c)}catch{}
 if(!D)get('data.json').then(d=>{if(!live)apply(d)}).catch(()=>{});
 get('/api/data').then(d=>{live=true;apply(d);try{localStorage.data=JSON.stringify(d)}catch{}}).catch(()=>{if(!D)$('tiles').textContent='Data gagal dimuat. Muat ulang halaman.'});
-const T=$('tiles');let hold=0;
-for(const n of['pointerdown','touchstart','touchmove','wheel'])T.addEventListener(n,()=>hold=Date.now(),{passive:true});
-setInterval(()=>{const c=T.firstElementChild;if(!c||$('sh').open||Date.now()-hold<4000)return;const end=T.scrollLeft+T.clientWidth>=T.scrollWidth-5;T.scrollTo({left:end?0:T.scrollLeft+c.offsetWidth+12,behavior:'smooth'})},2500);
+function fly(r){const d=document.createElement('i'),t=$('bag').getBoundingClientRect();d.className='fly';d.style.left=r.left+r.width/2-16+'px';d.style.top=r.top+r.height/2-16+'px';($('sh').open?$('sh'):document.body).append(d);
+d.animate([{translate:'0 0',scale:1},{translate:`${t.left+t.width/2-r.left-r.width/2}px ${t.top+t.height/2-r.top-r.height/2}px`,scale:.3}],{duration:700,easing:'cubic-bezier(.5,-.3,.7,1)'}).onfinish=()=>{d.remove();$('bag').animate([{scale:1.2},{scale:1}],300)}}
+const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+function reveal(){document.querySelectorAll('h2,.prod,#about').forEach(el=>{if(!el.classList.contains('in')){el.classList.add('rv');io.observe(el)}})}
+const fine=matchMedia('(pointer:fine)').matches;let hot,mag;
+const calm=()=>{if(hot)hot.style.transform='';if(mag)mag.style.translate='';hot=mag=null};
+document.addEventListener('pointermove',v=>{const c=v.target.closest('.prod'),m=fine&&v.target.closest('.soc,.buy:not(.pick)');if(c!==hot||m!==mag)calm();
+if(c){hot=c;const r=c.getBoundingClientRect(),x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.transform=`perspective(600px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*10}deg)`}
+if(m){mag=m;const r=m.getBoundingClientRect();m.style.translate=`${(v.clientX-r.left-r.width/2)*.12}px ${(v.clientY-r.top-r.height/2)*.25}px`}});
+for(const n of['pointerup','pointercancel'])document.addEventListener(n,v=>{if(v.pointerType!=='mouse')calm()});
+document.documentElement.addEventListener('pointerleave',calm);
+document.addEventListener('click',v=>{if(!$('menu').contains(v.target))$('menu').open=false});
+addEventListener('scroll',()=>$('up').classList.toggle('on',scrollY>300),{passive:true});
 </script>
