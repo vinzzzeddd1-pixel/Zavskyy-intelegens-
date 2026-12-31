@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#2563EB"><title>Zavskyy Intelegens</title>
-<div class="mq"><span id="promo"></span></div>
-<header><img src="logo.webp" alt="Zavskyy Intelegens"><details id="menu"><summary class="btn">Menu</summary><div id="links"></div></details><button id="bag" onclick="cart()">Keranjang <b id="n">&nbsp;0</b></button></header>
+<div class="mq"><span id="promo">WELCOME TO ZAVSKYY INTELEGENS — Your Trusted Digital Gaming Store</span></div>
+<header><img src="logo.webp" alt="Zavskyy Intelegens"><details id="menu"><summary class="btn ib" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div id="links"></div></details><button class="ib" aria-label="Price list" onclick="go('katalog')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button><button class="ib" id="bag" aria-label="Keranjang" onclick="cart()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 4h3l2 11h10l3-8H7M9 20h1M17 20h1"/></svg><b id="n">0</b></button></header>
 
 <main><h1 id="title"></h1><p id="sub"></p>
 <h2 id="katalog">Price list</h2><button id="find" onclick="pal()">Cari nominal atau layanan<kbd>Ctrl K</kbd></button><div class="slide" id="tiles"><div class="sk"></div><div class="sk"></div></div><div class="grid" id="cats"></div><h2 id="lain">Layanan lainnya</h2><div class="grid" id="grid"></div>
@@ -26,7 +26,7 @@ $('tiles').innerHTML=`<div class="track">${P}${P}</div>`;
 $('cats').innerHTML=D.posters.map((x,i)=>{const h=D.products.filter(p=>p.cat===x.cat&&p.price).map(p=>p.price);return`<button class="card prod" onclick="list(${i})"><img src="${e({'Diamond ML':'ic1.jpg','Diamond FF':'ic2.jpg',Robux:'ic3.jpg'}[x.cat]||x.img)}" alt=""><span class="glass"><b>${e(x.title)}</b><span>${h.length?'Mulai '+rp(Math.min(...h)):'Tanya harga'}</span></span></button>`}).join('');
 $('links').innerHTML=D.posters.map((x,i)=>`<button onclick="$('menu').open=false;list(${i})">${e(x.title)}</button>`).join('');
 $('grid').innerHTML=D.products.filter(p=>!has(p.cat)).map(p=>`<button class="card prod" data-id="${e(p.id)}">${pic(p)}<span class="glass"><b>${e(p.name)}</b><span>${rp(p.price)}</span></span></button>`).join('')||'<p>Layanan tidak ditemukan.</p>';
-reveal();$('n').textContent=' '+Object.entries(C).reduce((a,[i,n])=>a+(find(i)?n:0),0)}
+reveal();$('n').textContent=Object.entries(C).reduce((a,[i,n])=>a+(find(i)?n:0),0)}
 function list(i){const x=D.posters[i];open_(`<h2>${e(x.title)}</h2><img src="${e(x.img)}" alt="Price list ${e(x.title)}"><p>Pilih untuk menambah ke keranjang:</p><div class="grid">${D.products.filter(p=>p.cat===x.cat).map(p=>`<button class="pick buy" onclick="pick(this,'${e(p.id)}')">${e(p.name)}<br>${rp(p.price)}</button>`).join('')}</div><button class="pri stick buy" onclick="cart()">Lihat keranjang</button>`);$('sh').scrollTop=0}
 function pick(b,i){C[i]=(C[i]||0)+1;save();b.classList.add('pri');fly(b.getBoundingClientRect())}
 function save(){try{localStorage.cart=JSON.stringify(C)}catch{}render()}
@@ -45,7 +45,7 @@ g.onpointerdown=ev=>{y0=ev.clientY;g.setPointerCapture(ev.pointerId)};
 g.onpointermove=ev=>{if(y0!==null)sh.style.translate=`0 ${Math.max(0,ev.clientY-y0)}px`};
 g.onpointerup=ev=>{if(ev.clientY-y0>100)sh.close();sh.style.translate='';y0=null};
 sh.onclick=ev=>{if(ev.target===sh)sh.close()};
-function apply(d){D=d;const s=d.settings;document.title=s.name;
+function apply(d){D=d;const s=d.settings;if(s.promo==='Konsultasi dan pemesanan melalui WhatsApp CS')s.promo='WELCOME TO ZAVSKYY INTELEGENS — Your Trusted Digital Gaming Store';document.title=s.name;
 for(const k of['promo','sub','about'])$(k).textContent=s[k];
 $('title').innerHTML=s.title.split(' ').map((w,i)=>`<span style="animation-delay:${i*60}ms">${e(w)}</span>`).join(' ');
 $('wa').href=wa('Halo '+s.name);$('tt').href='https://tiktok.com/@'+s.tiktok;render()}
