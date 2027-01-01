@@ -13,3 +13,12 @@ header .pill #ham{width:44px;background:#0f172a;color:#fff}header img{max-width:
 body.dark{background:#0f172a;color:#e2e8f0;--d:#e2e8f0;--l:#1e293b;--g:#0f172a}.dark header,.dark nav{background:#0f172acc}.dark .pill,.dark .card,.dark dialog,.dark input,.dark .pick,.dark #find{background:#1e293b;color:#e2e8f0}.dark .glass{background:#0f172aa6;color:#fff}.dark header .pill #ham{background:#2563eb}
 header{gap:4px;padding-inline:6px}header img{max-width:88px;height:auto;flex:none}header .pill>*{min-width:32px}header .pill #ham{width:42px}#bat{min-width:40px}
 #dr button{text-align:left}#dr summary{font-weight:700}
+
+#pray{display:block;position:relative;padding:34px 8px 8px;background:url(masjid.webp) 22% 50%/cover;border-radius:20px;overflow:hidden;color:#fff}
+#pray .bar{display:grid;grid-template-columns:62px 1fr 74px;align-items:center;gap:6px;border:1px solid #ffe2b8;border-radius:34px;padding:8px 8px;background:#2a1d1a99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 16px #ffb25e80,inset 0 0 14px #ffd9a640}
+#pray .where{display:grid;justify-items:center;text-align:center;font-size:10px;line-height:1.3;border-right:1px solid #ffe2b866;padding-right:4px;min-width:0;overflow-wrap:anywhere}
+#pray .clock{display:grid;justify-items:center;min-width:0}#pray .clock p{white-space:nowrap}#pray strong{font:700 clamp(24px,8vw,38px)/1.1 Orbitron,sans-serif}#pray .clock small{font-size:10px;font-weight:700;color:#f3d3b0;margin-left:3px}
+#pray .clock span{display:flex;gap:3px;align-items:center;font-size:9px;text-align:center}#pray .clock i{font-style:normal}#pray .clock .i{width:11px;height:11px}
+#pray button{min-height:52px;display:grid;justify-items:center;gap:1px;padding:4px;font-size:9px;line-height:1.2;border-radius:24px;border:1px solid #ffe2b8;background:#1a120f99;color:#fff}#pray button .i{width:16px;height:16px}
+#pray .next{width:max-content;max-width:100%;margin:12px auto 0;background:#1a120fb3;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600}
+.chibi{height:auto;max-height:280px;object-fit:contain}.chibi.mini{max-height:130px}

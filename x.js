@@ -29,15 +29,23 @@ $('moon').onclick=()=>{localStorage.dark=localStorage.dark?'':'1';dark(!!localSt
 const toast=(h)=>{const d=document.createElement('div');d.className='toast';d.innerHTML=h+'<button>Tutup</button>';d.querySelector('button').onclick=()=>d.remove();document.body.append(d)};
 $('flag').onclick=()=>toast('<p>Bahasa: Indonesia</p>');
 navigator.getBattery?.().then(b=>{const f=()=>{$('bat').hidden=false;$('bat').textContent=(b.charging?'⚡︎':'')+Math.round(b.level*100)+'%'};f();b.onlevelchange=b.onchargingchange=f});
-let T,day,done;
-async function times(){const p=G('loc')||[-6.2,106.82];day=new Date().toDateString();const n=new Date(),dd=[n.getDate(),n.getMonth()+1,n.getFullYear()].map(x=>String(x).padStart(2,'0')).join('-');
-try{T=(await(await fetch(`https://api.aladhan.com/v1/timings/${dd}?latitude=${p[0]}&longitude=${p[1]}&method=20`)).json()).data.timings;tick()}catch{}}
-function tick(){if(new Date().toDateString()!==day)return times();if(!T)return;const now=new Date(),L=[['Fajr','Subuh'],['Dhuhr','Dzuhur'],['Asr','Ashar'],['Maghrib','Maghrib'],['Isha','Isya']].map(([k,t])=>{const[h,m]=T[k].split(':');return{t,s:T[k].slice(0,5),d:new Date(now).setHours(+h,+m,0,0)}});
-const cur=L.find(x=>now-x.d>=0&&now-x.d<60000);if(cur&&done!==cur.d){done=cur.d;toast(`<h2>Saatnya sholat ${cur.t}</h2><p>${cur.s}</p>`);navigator.vibrate?.([300,100,300]);try{new Notification('Saatnya sholat '+cur.t)}catch{}}
-const nx=L.find(x=>x.d>now)||{...L[0],d:L[0].d+864e5},s=Math.floor((nx.d-now)/1000);
-$('pray').innerHTML=`<div><small>${G('loc')?'Lokasi Anda':'Jadwal Jakarta'}</small><b>${nx.t} ${nx.s}</b><span>${Math.floor(s/3600)}j ${Math.floor(s%3600/60)}m ${s%60}d lagi</span></div><button id="loc">Pakai lokasi saya</button>`;
-$('loc').onclick=()=>{window.Notification?.requestPermission();navigator.geolocation.getCurrentPosition(g=>{localStorage.loc=JSON.stringify([g.coords.latitude,g.coords.longitude]);times()})}}
-times();setInterval(tick,1000);
+let T,day,done,src;
+const P={pin:'M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',aim:'M12 5a7 7 0 100 14 7 7 0 000-14zM12 2v5M12 17v5M2 12h5M17 12h5M11 12h2'};
+$('pray').innerHTML=`<div class="bar"><div class="where">${svg(P.pin)}<b id="city">Jakarta</b></div><div class="clock"><p><strong id="hm"></strong><small id="tz"></small></p><span>${svg(P.cal)}<i id="tgl"></i></span></div><button id="loc">${svg(P.aim)}<span>Pakai lokasi saya</span> »</button></div><div class="next" id="nx">Memuat jadwal sholat...</div>`;
+const pos=()=>G('loc')||[-6.2,106.82];
+async function times(){day=new Date().toDateString();const n=new Date(),p=pos(),dd=[n.getDate(),n.getMonth()+1,n.getFullYear()].map(v=>String(v).padStart(2,'0')).join('-');
+try{T=(await(await fetch(`https://api.aladhan.com/v1/timings/${dd}?latitude=${p[0]}&longitude=${p[1]}&method=20`)).json()).data.timings;tick()}catch{T=null;$('nx').textContent='Jadwal sholat belum bisa dimuat.'}}
+async function city(){const p=G('loc');if(!p)return;$('city').textContent='Lokasi Anda';try{const r=await(await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p[0]}&longitude=${p[1]}&localityLanguage=id`)).json();$('city').textContent=r.city||r.locality||'Lokasi Anda'}catch{}}
+function locate(tap){navigator.geolocation?.getCurrentPosition(g=>{localStorage.loc=JSON.stringify([g.coords.latitude,g.coords.longitude]);times();city()},()=>{if(tap)toast('<p>Lokasi tidak bisa dibaca. Aktifkan GPS dan izinkan akses lokasi di browser.</p>')},{timeout:15000,maximumAge:6e5})}
+function tick(){const now=new Date(),z=-now.getTimezoneOffset()/60;
+$('hm').textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');$('tz').textContent={7:'WIB',8:'WITA',9:'WIT'}[z]||'GMT'+(z<0?z:'+'+z);
+$('tgl').textContent=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+if(now.toDateString()!==day)return times();if(!T)return;
+const L=[['Fajr','Subuh'],['Dhuhr','Dzuhur'],['Asr','Ashar'],['Maghrib','Maghrib'],['Isha','Isya']].map(([k,t])=>{const[h,m]=T[k].split(':');return{t,s:T[k].slice(0,5),d:new Date(now).setHours(+h,+m,0,0)}});
+const cur=L.find(v=>now-v.d>=0&&now-v.d<60000);if(cur&&done!==cur.d){done=cur.d;toast(`<h2>Saatnya sholat ${cur.t}</h2><p>${cur.s}</p>`);navigator.vibrate?.([300,100,300]);try{new Notification('Saatnya sholat '+cur.t)}catch{}}
+const nx=L.find(v=>v.d>now)||{...L[0],d:L[0].d+864e5},s=Math.floor((nx.d-now)/1000);$('nx').textContent=`${nx.t} ${nx.s}, ${Math.floor(s/3600)}j ${Math.floor(s%3600/60)}m ${s%60}d lagi`}
+$('loc').onclick=()=>locate(true);
+times();city();locate();setInterval(tick,1000);
 async function site(){try{const s=await api('/api/site');let c=$('closed');if(s.closed&&ses()?.r!=='owner'){if(!c){document.body.insertAdjacentHTML('beforeend',`<dialog id="closed">${chibi(3)}<h2>Toko sedang ditutup</h2><p>Silakan kembali lagi nanti.</p><a href="login.html">Login</a></dialog>`);$('closed').oncancel=v=>v.preventDefault();$('closed').showModal()}}else c?.remove();
 if(s.ann&&localStorage.ann!=s.ann.id){localStorage.ann=s.ann.id;toast(`<h2>Pengumuman dari ${e(s.ann.by)}</h2><p>${e(s.ann.text)}</p>`)}}catch{}}
 site();setInterval(site,60000);
