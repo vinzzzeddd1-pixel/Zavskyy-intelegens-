@@ -19,3 +19,7 @@ $('addp').onclick=()=>{D.posters.push({title:'',cat:'',img:''});drawP()};
 $('add').onclick=()=>{D.products.push({id:crypto.randomUUID(),name:'',cat:'Joki',icon:'game',desc:'',price:0,img:'',featured:false});draw()};
 $('ed').onsubmit=async v=>{v.preventDefault();try{await api('/api/data','PUT',D);$('msg').textContent='Tersimpan.'}catch(x){$('msg').textContent=x.message}};
 </script>
+<main><h2>Pesanan menunggu</h2><button id="lo">Muat pesanan</button><div id="od"></div></main>
+<script>const O=async b=>{const r=await fetch('/api/orders',{method:b?'POST':'GET',headers:{authorization:T||''},body:b&&JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error);return d};
+const load=async()=>{try{const L=await O();$('od').innerHTML=L.map(o=>`<fieldset><b>${e(o.oid)} - ${e(o.u)}</b><p>${e(o.items.join(', '))} | Rp${o.total} ${e(o.code)}</p><button data-o="${e(o.oid)}" data-ok="1">Sudah dibayar</button> <button data-o="${e(o.oid)}">Batalkan</button></fieldset>`).join('')||'Tidak ada pesanan.'}catch(x){$('od').textContent=x.message}};
+$('lo').onclick=load;$('od').onclick=async v=>{const o=v.target.dataset.o;if(o){await O({oid:o,ok:!!v.target.dataset.ok});load()}};</script>

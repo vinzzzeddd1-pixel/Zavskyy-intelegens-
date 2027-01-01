@@ -1,0 +1,15 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Akun - Zavskyy Intelegens</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="x.css"><style>main{max-width:400px}.box{background:#fff;color:#0f172a;border-radius:24px;padding:20px;box-shadow:0 20px 50px #2563eb33}.box>*,.box form>*{margin-top:10px;width:100%}.chibi{width:150px}</style></head><body><main>
+<a href="/">← Kembali ke toko</a><img class="chibi" src="c1.webp" alt="">
+<div class="box" id="in"><h2>Masuk atau daftar</h2><form id="f"><input id="u" placeholder="Username" autocomplete="username" required><input id="p" type="password" placeholder="Kata sandi" autocomplete="current-password" required><button class="pri">Masuk</button><button type="button" id="reg">Daftar akun baru</button></form></div>
+<div class="box" id="me" hidden><h2 id="hi"></h2><div id="own" hidden><button id="tg"></button><textarea id="an" placeholder="Pengumuman global"></textarea><button id="send">Kirim pengumuman</button><button id="clr">Hapus pengumuman</button><h2>Voucher</h2><input id="c" placeholder="KODE"><input id="pc" type="number" placeholder="Diskon %"><input id="mx" type="number" placeholder="Kuota pemakaian"><button id="mk" class="pri">Buat voucher</button><div id="vs"></div></div><button id="out">Keluar</button></div><p id="m" role="status"></p></main>
+<script>
+const $=i=>document.getElementById(i),say=t=>$('m').textContent=t;let S,site;try{S=JSON.parse(localStorage.ses)}catch{}
+const api=async(u,b)=>{const r=await fetch(u,{method:'POST',headers:{authorization:S?.token||''},body:JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error);return d};
+const own=async(b={})=>{try{const d=await api('/api/owner',b);site=d.site;$('tg').textContent=site.closed?'Buka website':'Tutup website';$('vs').innerHTML=Object.entries(d.vouchers).map(([c,v])=>`<p>${c}: ${v.percent}% (${v.used}/${v.max}) <button data-c="${c}">Hapus</button></p>`).join('');say('')}catch(x){say(x.message)}};
+function show(){$('in').hidden=!!S;$('me').hidden=!S;if(!S)return;$('hi').textContent=S.r==='owner'?'Panel owner':'Halo, '+S.u;$('own').hidden=S.r!=='owner';if(S.r==='owner')own()}
+const go=async u=>{try{S=await api(u,{u:$('u').value,p:$('p').value});localStorage.ses=JSON.stringify(S);say('');show()}catch(x){say(x.message||'Server belum siap')}};
+$('f').onsubmit=v=>{v.preventDefault();go('/api/auth')};$('reg').onclick=()=>go('/api/register');
+$('out').onclick=()=>{localStorage.removeItem('ses');S=null;show()};
+$('tg').onclick=()=>own({closed:!site.closed});$('send').onclick=()=>own({ann:$('an').value});$('clr').onclick=()=>own({ann:''});
+$('mk').onclick=()=>own({code:$('c').value,percent:$('pc').value,max:$('mx').value});$('vs').onclick=v=>{if(v.target.dataset.c)own({del:v.target.dataset.c})};show();
+</script></body></html>

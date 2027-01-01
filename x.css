@@ -1,0 +1,15 @@
+
+header .pill{display:flex;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:40px;padding:4px 5px;box-shadow:0 6px 20px #0f172a14;color:#0f172a}
+header .pill>*{min-width:36px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;position:relative;padding:0;border-radius:50%}
+#flag i{width:28px;height:28px;border-radius:50%;border:1px solid #cbd5e1;background:linear-gradient(#e11 50%,#fff 0)}#bat{font-size:12px;font-weight:700}#bat[hidden]{display:none}
+header .pill #ham{width:44px;background:#0f172a;color:#fff}header img{max-width:92px}header{padding-inline:8px}#n{top:2px;right:0}
+#dr{margin:0 0 0 auto;width:min(80%,340px);height:100dvh;max-height:100dvh;border-radius:0;padding:16px}#dr button{width:100%;justify-content:flex-start;gap:14px;border:0;background:none;font-weight:600;color:inherit}#dr .row button{width:44px}#dr details button{margin-left:16px;width:calc(100% - 16px);color:#64748b}#dr hr{border:0;border-top:1px solid #e2e8f0;margin:8px 0}#dr button:disabled{opacity:.45}
+.soon{pointer-events:none;user-select:none;position:relative}.soon img{filter:grayscale(1) brightness(.6)}.soon em{position:absolute;top:30%;left:0;right:0;text-align:center;color:#fff;font:800 14px Orbitron,sans-serif}
+.i{flex:none}.pick .i{margin-bottom:4px}
+.chibi{display:block;width:170px;max-width:60%;margin:8px auto;filter:drop-shadow(0 14px 14px #0f172a66);animation:float 3.5s ease-in-out infinite}.chibi.mini{width:100px}@keyframes float{50%{transform:translateY(-9px) perspective(500px) rotateY(12deg)}}
+#pray{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;border-radius:18px;padding:12px;margin:14px 0}#pray:empty{display:none}#pray div{display:grid}#pray button{font-size:12px}
+.toast{position:fixed;left:12px;right:12px;top:80px;max-width:420px;margin:auto;z-index:30;background:#0f172a;color:#fff;border:1px solid #93c5fd;border-radius:18px;padding:16px;text-align:center;box-shadow:0 20px 50px #0008}.toast h2{color:#fff;margin:0}
+#closed{margin:auto;text-align:center;padding:24px;border-radius:20px}#closed::backdrop{background:#0f172af2}
+body.dark{background:#0f172a;color:#e2e8f0;--d:#e2e8f0;--l:#1e293b;--g:#0f172a}.dark header,.dark nav{background:#0f172acc}.dark .pill,.dark .card,.dark dialog,.dark input,.dark .pick,.dark #find{background:#1e293b;color:#e2e8f0}.dark .glass{background:#0f172aa6;color:#fff}.dark header .pill #ham{background:#2563eb}
+header{gap:4px;padding-inline:6px}header img{max-width:88px;height:auto;flex:none}header .pill>*{min-width:32px}header .pill #ham{width:42px}#bat{min-width:40px}
+#dr button{text-align:left}#dr summary{font-weight:700}
