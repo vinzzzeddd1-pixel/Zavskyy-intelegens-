@@ -3,6 +3,10 @@ async function sign(t,k){const key=await crypto.subtle.importKey('raw',new TextE
 const str=(v,n)=>typeof v==='string'&&v.length<=n;
 function valid(d){const s=d?.settings;return s&&'name title sub promo wa tiktok about'.split(' ').every(k=>str(s[k],500))&&/^\d{9,15}$/.test(s.wa)&&/^[\w.]*$/.test(s.tiktok)&&Array.isArray(d.posters)&&d.posters.length<=20&&d.posters.every(p=>str(p.cat,30)&&str(p.title,60)&&str(p.img,500000)&&/^(p\d\.jpg$|https:\/\/|data:image\/)/.test(p.img))&&Array.isArray(d.products)&&d.products.length<=200&&d.products.every(p=>str(p.id,40)&&str(p.name,80)&&p.name.trim()&&str(p.cat,30)&&str(p.icon,8)&&str(p.desc,600)&&Number.isInteger(p.price)&&p.price>=0&&str(p.img,200000)&&(!p.img||/^(https:\/\/|data:image\/)/.test(p.img)))}
 export default{async fetch(req,env){
+if(Date.now()<1798965540000){const p=new URL(req.url).pathname;if(!/^\/(outro\.webp|favicon\.png|robots\.txt|sitemap\.xml)$/.test(p)){
+const h={'content-type':'text/html;charset=utf-8','cache-control':'no-store','retry-after':String(Math.ceil((1798965540000-Date.now())/1000))};
+if(p.startsWith('/api/'))return new Response('{"error":"Toko sedang ditutup"}',{status:503,headers:{...h,'content-type':'application/json'}});
+const r=await env.ASSETS.fetch(new URL('/closed',req.url));return new Response(r.body,{status:503,headers:h})}}
 const url=new URL(req.url),path=url.pathname;
 if(!path.startsWith('/api/'))return env.ASSETS.fetch(req);
 if(path==='/api/data'&&req.method==='GET')return J(env.DB&&await env.DB.get('data','json')||await(await env.ASSETS.fetch(new URL('/data.json',url))).json());
